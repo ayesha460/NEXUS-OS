@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Performance Analytics | NEXUS OS 2.0</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div id="appShell" class="app-shell">
+        <div id="appMainContent">
+            <div class="page-header">
+                <div>
+                    <h1>Performance Analytics</h1>
+                    <p>Historical SQLite telemetry trends, hourly/daily rollups, peak statistics, and CSV export.</p>
+                </div>
+                <div class="page-actions">
+                    <a id="anExportCsvBtn" href="/api/analytics/export?range=24h" class="btn btn-primary btn-sm">Export CSV</a>
+                </div>
+            </div>
+
+            <div id="anError" class="alert-banner error" style="display:none;"></div>
+
+            <!-- Range Filters -->
+            <section class="card" style="margin-bottom:18px;">
+                <div class="toolbar" style="margin-bottom:0;">
+                    <div class="toolbar-group">
+                        <button class="btn btn-secondary btn-sm an-range-btn" data-range="1h" type="button">Last Hour</button>
+                        <button class="btn btn-primary btn-sm an-range-btn" data-range="24h" type="button">Last 24 Hours</button>
+                        <button class="btn btn-secondary btn-sm an-range-btn" data-range="7d" type="button">Last 7 Days</button>
+                    </div>
+                    <div class="toolbar-group">
+                        <input id="anCustomStart" class="form-control" style="width:190px;" type="datetime-local">
+                        <input id="anCustomEnd" class="form-control" style="width:190px;" type="datetime-local">
+                        <button id="anCustomApplyBtn" type="button" class="btn btn-secondary btn-sm">Apply Custom</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Summary KPIs -->
+            <section class="kpi-grid-4">
+                <article class="card"><div class="kpi-label">Recorded Samples</div><div id="anSamplesVal" class="kpi-value" style="margin:6px 0;">--</div><div id="anTrendLabel" class="kpi-sub">CPU Trend: --</div></article>
+                <article class="card"><div class="kpi-label">CPU Avg / Peak</div><div id="anCpuVal" class="kpi-value" style="margin:6px 0;">--</div><div id="anCpuMin" class="kpi-sub">Min: --</div></article>
+                <article class="card"><div class="kpi-label">Memory Avg / Peak</div><div id="anMemVal" class="kpi-value" style="margin:6px 0;">--</div><div id="anMemMin" class="kpi-sub">Min: --</div></article>
+                <article class="card"><div class="kpi-label">Disk Avg / Peak</div><div id="anDiskVal" class="kpi-value" style="margin:6px 0;">--</div><div id="anNetPeak" class="kpi-sub">Net Peak: --</div></article>
+            </section>
+
+            <!-- Historical Charts -->
+            <section class="grid-2">
+                <article class="card">
+                    <div class="card-header"><div><h2 class="card-title">CPU &amp; Memory Historical Trend</h2><p class="card-subtitle">Actual measurements stored in SQLite</p></div></div>
+                    <div class="chart-box tall"><canvas id="anTrendChart"></canvas></div>
+                </article>
+                <article class="card">
+                    <div class="card-header"><div><h2 class="card-title">Hourly Aggregated Usage</h2><p class="card-subtitle">Hourly average and peak utilization</p></div></div>
+                    <div class="chart-box tall"><canvas id="anHourlyChart"></canvas></div>
+                </article>
+            </section>
+
+            <!-- Rollup Table -->
+            <section class="card">
+                <div class="card-header"><div><h2 class="card-title">Hourly &amp; Daily Summary Rollups</h2></div></div>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead><tr><th>Time Bucket</th><th>Samples</th><th>CPU Avg / Peak</th><th>Memory Avg / Peak</th><th>Disk Avg</th><th>Net Up / Down (KB/s)</th></tr></thead>
+                        <tbody id="anRollupBody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script src="/js/analytics.js"></script>
+</body>
+</html>

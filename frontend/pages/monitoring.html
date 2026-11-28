@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Monitoring | NEXUS OS 2.0</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div id="appShell" class="app-shell">
+        <div id="appMainContent">
+            <div class="page-header">
+                <div>
+                    <h1>Live System Monitoring</h1>
+                    <p>Detailed real-time CPU per-core load, memory, swap, storage I/O, and network telemetry.</p>
+                </div>
+                <div class="page-actions">
+                    <span id="monTimestamp" class="badge badge-neutral">Connecting...</span>
+                    <button id="monRefreshBtn" type="button" class="btn btn-secondary btn-sm">Refresh Now</button>
+                </div>
+            </div>
+
+            <div id="monError" class="alert-banner error" style="display:none;"></div>
+
+            <!-- Detailed Metric Summary Cards -->
+            <section class="kpi-grid-4">
+                <article class="card">
+                    <div class="kpi-label">CPU Utilization</div>
+                    <div id="monCpuPct" class="kpi-value" style="margin:6px 0;">--%</div>
+                    <div id="monCpuMeta" class="kpi-sub">--</div>
+                </article>
+                <article class="card">
+                    <div class="kpi-label">Physical &amp; Swap RAM</div>
+                    <div id="monMemPct" class="kpi-value" style="margin:6px 0;">--%</div>
+                    <div id="monMemMeta" class="kpi-sub">--</div>
+                </article>
+                <article class="card">
+                    <div class="kpi-label">Root Storage (/)</div>
+                    <div id="monDiskPct" class="kpi-value" style="margin:6px 0;">--%</div>
+                    <div id="monDiskMeta" class="kpi-sub">--</div>
+                </article>
+                <article class="card">
+                    <div class="kpi-label">Network Throughput</div>
+                    <div id="monNetSpeed" class="kpi-value" style="font-size:19px;margin:8px 0;">--</div>
+                    <div id="monNetTotals" class="kpi-sub">--</div>
+                </article>
+            </section>
+
+            <!-- Live Charts -->
+            <section class="grid-2">
+                <article class="card">
+                    <div class="card-header">
+                        <div>
+                            <h2 class="card-title">CPU &amp; Memory Live History</h2>
+                            <p class="card-subtitle">Real-time percentage stream</p>
+                        </div>
+                    </div>
+                    <div class="chart-box"><canvas id="monCpuMemChart"></canvas></div>
+                </article>
+                <article class="card">
+                    <div class="card-header">
+                        <div>
+                            <h2 class="card-title">Network I/O Live Stream</h2>
+                            <p class="card-subtitle">Upload and download KB/s</p>
+                        </div>
+                    </div>
+                    <div class="chart-box"><canvas id="monNetChart"></canvas></div>
+                </article>
+            </section>
+
+            <!-- Per-Core CPU Utilization -->
+            <section class="card" style="margin-bottom:20px;">
+                <div class="card-header">
+                    <div>
+                        <h2 class="card-title">Per-Core CPU Utilization</h2>
+                        <p class="card-subtitle" id="monFreqSubtitle">Frequency and load average telemetry</p>
+                    </div>
+                </div>
+                <div id="perCoreGrid" class="core-grid"></div>
+            </section>
+
+            <!-- Memory Breakdown & System Environment -->
+            <section class="grid-2">
+                <article class="card">
+                    <div class="card-header">
+                        <div><h2 class="card-title">Memory &amp; Swap Breakdown</h2></div>
+                    </div>
+                    <div id="monMemBreakdown" class="kv-list"></div>
+                </article>
+                <article class="card">
+                    <div class="card-header">
+                        <div><h2 class="card-title">Disk I/O &amp; Kernel Environment</h2></div>
+                    </div>
+                    <div id="monSysBreakdown" class="kv-list"></div>
+                </article>
+            </section>
+
+            <!-- Partitions & Network Interfaces -->
+            <section class="grid-2">
+                <article class="card">
+                    <div class="card-header">
+                        <div><h2 class="card-title">Mounted Storage Partitions</h2></div>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead><tr><th>Mount</th><th>Device</th><th>FS</th><th>Used / Total</th><th>Usage</th></tr></thead>
+                            <tbody id="monPartitionsBody"></tbody>
+                        </table>
+                    </div>
+                </article>
+                <article class="card">
+                    <div class="card-header">
+                        <div><h2 class="card-title">Network Interfaces</h2></div>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead><tr><th>Interface</th><th>IPv4</th><th>State</th><th>Sent</th><th>Recv</th></tr></thead>
+                            <tbody id="monInterfacesBody"></tbody>
+                        </table>
+                    </div>
+                </article>
+            </section>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script src="/js/monitoring.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.vscode/
+.idea/
+
+# Local database and secrets
+database/.secret_key
+database/*.db
+database/*.sqlite
+database/*.sqlite3
+
+# Local logs and backups
+logs/
+backups/
+
+# Local test artifacts
+.pytest_cache/
+*.backup

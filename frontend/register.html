@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | NEXUS OS 2.0</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+    <div class="auth-page">
+        <aside class="auth-aside">
+            <div>
+                <a href="/" class="brand-lockup">
+                    <svg class="brand-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="2" y="2" width="36" height="36" rx="10" fill="#0F8B83" fill-opacity="0.10" stroke="#0F8B83" stroke-width="1.6"/>
+                        <path d="M12 28V12L28 28V12" stroke="#202D36" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="12" cy="12" r="2.7" fill="#0F8B83"/>
+                        <circle cx="12" cy="28" r="2.7" fill="#202D36"/>
+                        <circle cx="28" cy="12" r="2.7" fill="#202D36"/>
+                        <circle cx="28" cy="28" r="2.7" fill="#0F8B83"/>
+                    </svg>
+                    <div class="brand-text">
+                        <span class="brand-title">NEXUS OS 2.0</span>
+                        <span class="brand-sub">System Intelligence</span>
+                    </div>
+                </a>
+
+                <div class="auth-aside-content">
+                    <h1>Create Your Operator Account</h1>
+                    <p>Register an account to launch the NEXUS OS 2.0 control center. The first registered account is automatically provisioned as the system administrator.</p>
+                    <ul class="auth-checklist">
+                        <li><span class="auth-check-dot">✓</span> Passwords securely hashed via Werkzeug</li>
+                        <li><span class="auth-check-dot">✓</span> Per-user alert thresholds &amp; UI preferences</li>
+                        <li><span class="auth-check-dot">✓</span> Full audit logging of sensitive operations</li>
+                    </ul>
+                </div>
+            </div>
+            <div style="font-size:12.5px;color:var(--text-secondary);">
+                <a href="/" style="color:var(--teal);font-weight:600;">← Back to Product Overview</a>
+            </div>
+        </aside>
+
+        <main class="auth-main">
+            <div class="auth-card">
+                <h2>Create an account</h2>
+                <p class="auth-card-sub">Set up access to NEXUS OS 2.0.</p>
+
+                <div id="registerError" class="alert-banner error" style="display:none;"></div>
+
+                <form id="registerForm" novalidate>
+                    <div class="form-group">
+                        <label class="form-label" for="full_name">Full Name</label>
+                        <input class="form-control" id="full_name" type="text" placeholder="e.g. Ayesha Khan" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="username">Username</label>
+                        <input class="form-control" id="username" type="text" autocomplete="username" placeholder="3-32 characters (letters, numbers, _ . -)" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="email">Email Address</label>
+                        <input class="form-control" id="email" type="email" autocomplete="email" placeholder="you@example.edu" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="password">Password</label>
+                        <input class="form-control" id="password" type="password" autocomplete="new-password" placeholder="Min 8 chars, include letter &amp; number" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="confirm_password">Confirm Password</label>
+                        <input class="form-control" id="confirm_password" type="password" autocomplete="new-password" placeholder="Re-enter password" required>
+                    </div>
+                    <button id="registerSubmit" class="btn btn-primary" style="width:100%;" type="submit">Create Account</button>
+                </form>
+
+                <div class="auth-footer-link">
+                    Already have an account? <a href="/login">Sign in</a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let csrfToken = null;
+        async function loadCsrf() {
+            const res = await fetch("/api/auth/csrf-token", { credentials: "same-origin" });
+            if (res.ok) {
+                const data = await res.json();
+                csrfToken = data.csrf_token;
+            }
+        }
+        loadCsrf();
+
+        document.getElementById("registerForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const errBox = document.getElementById("registerError");
+            const btn = document.getElementById("registerSubmit");
+            errBox.style.display = "none";
+
+            const full_name = document.getElementById("full_name").value.trim();
+            const username = document.getElementById("username").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+            const confirm_password = document.getElementById("confirm_password").value;
+
+            if (password !== confirm_password) {
+                errBox.textContent = "Passwords do not match.";
+                errBox.style.display = "block";
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = "Creating account...";
+            try {
+                if (!csrfToken) await loadCsrf();
+                const res = await fetch("/api/auth/register", {
+                    method: "POST",
+                    credentials: "same-origin",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRF-Token": csrfToken || "",
+                    },
+                    body: JSON.stringify({ full_name, username, email, password }),
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    throw new Error(data.error || "Registration failed.");
+                }
+                window.location.href = "/app/dashboard";
+            } catch (err) {
+                errBox.textContent = err.message;
+                errBox.style.display = "block";
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "Create Account";
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPU Scheduling Lab | NEXUS OS 2.0</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div id="appShell" class="app-shell">
+        <div id="appMainContent">
+            <div class="page-header">
+                <div>
+                    <h1>CPU Scheduling Laboratory</h1>
+                    <p>Simulate FCFS, SJF, SRTF, Priority, and Round Robin algorithms with interactive Gantt visualization.</p>
+                </div>
+                <div class="page-actions">
+                    <button id="schedResetBtn" type="button" class="btn btn-secondary btn-sm">Reset Default Workload</button>
+                    <button id="schedCompareBtn" type="button" class="btn btn-coral btn-sm">Compare All Algorithms</button>
+                    <button id="schedRunBtn" type="button" class="btn btn-primary btn-sm">Run Simulation</button>
+                </div>
+            </div>
+
+            <div id="schedError" class="alert-banner error" style="display:none;"></div>
+
+            <!-- Controls & Process Input -->
+            <section class="grid-2-1">
+                <article class="card">
+                    <div class="card-header">
+                        <div>
+                            <h2 class="card-title">Process Workload Input</h2>
+                            <p class="card-subtitle">Lower numerical priority value represents higher scheduling priority</p>
+                        </div>
+                        <button id="schedAddBtn" type="button" class="btn btn-secondary btn-sm">+ Add Process</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr><th>PID</th><th>Arrival Time</th><th>Burst Time</th><th>Priority</th><th>Remove</th></tr>
+                            </thead>
+                            <tbody id="schedInputBody"></tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-header"><div><h2 class="card-title">Algorithm Configuration</h2></div></div>
+                    <div class="form-group">
+                        <label class="form-label" for="schedAlgorithm">Scheduling Algorithm</label>
+                        <select id="schedAlgorithm" class="form-select">
+                            <option value="fcfs">First Come First Serve (FCFS · Non-Preemptive)</option>
+                            <option value="sjf">Shortest Job First (SJF · Non-Preemptive)</option>
+                            <option value="srtf">Shortest Remaining Time First (SRTF · Preemptive)</option>
+                            <option value="priority">Priority Scheduling (Non-Preemptive)</option>
+                            <option value="priority_preemptive">Priority Scheduling (Preemptive)</option>
+                            <option value="round_robin">Round Robin (RR · Preemptive)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="schedQuantum">Time Quantum (Round Robin)</label>
+                        <input id="schedQuantum" class="form-control" type="number" min="1" max="100" value="2">
+                    </div>
+                    <div id="schedAssumptions" class="alert-banner info" style="margin-bottom:0;font-size:12.5px;">
+                        Select an algorithm and click <strong>Run Simulation</strong> or <strong>Compare All Algorithms</strong>.
+                    </div>
+                </article>
+            </section>
+
+            <!-- Summary KPIs -->
+            <section id="schedSummaryCards" class="kpi-grid-6" style="display:none;"></section>
+
+            <!-- Interactive Gantt Chart -->
+            <section id="schedGanttCard" class="card" style="margin-bottom:20px;display:none;">
+                <div class="card-header">
+                    <div>
+                        <h2 id="schedResultTitle" class="card-title">Execution Gantt Chart</h2>
+                        <p id="schedSequenceText" class="card-subtitle"></p>
+                    </div>
+                    <span id="schedPreemptBadge" class="badge badge-teal">--</span>
+                </div>
+                <div id="ganttContainer" class="gantt-container"></div>
+            </section>
+
+            <!-- Per-process Metrics Table -->
+            <section id="schedTableCard" class="card" style="margin-bottom:20px;display:none;">
+                <div class="card-header">
+                    <div>
+                        <h2 class="card-title">Per-Process Scheduling Metrics</h2>
+                        <p class="card-subtitle">Turnaround = Completion - Arrival · Waiting = Turnaround - Burst · Response = First Start - Arrival</p>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr><th>PID</th><th>Arrival</th><th>Burst</th><th>Priority</th><th>First Start</th><th>Completion</th><th>Turnaround</th><th>Waiting</th><th>Response</th></tr>
+                        </thead>
+                        <tbody id="schedMetricsBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Multi-Algorithm Comparison -->
+            <section id="schedCompareCard" class="card" style="display:none;">
+                <div class="card-header">
+                    <div>
+                        <h2 class="card-title">All-Algorithm Comparison on Identical Workload</h2>
+                        <p id="schedCompareRec" class="card-subtitle"></p>
+                    </div>
+                </div>
+                <div class="grid-2" style="margin-bottom:14px;">
+                    <div class="chart-box"><canvas id="schedCompareChart"></canvas></div>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr><th>Algorithm</th><th>Avg Wait</th><th>Avg Turnaround</th><th>Avg Response</th><th>CPU Util</th><th>Throughput</th></tr>
+                            </thead>
+                            <tbody id="schedCompareBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script src="/js/scheduling.js"></script>
+</body>
+</html>

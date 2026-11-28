@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Overview | NEXUS OS 2.0</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div id="appShell" class="app-shell">
+        <div id="appMainContent">
+            <div class="page-header">
+                <div>
+                    <h1>System Overview</h1>
+                    <p>Real-time Linux telemetry, resource health, and quick access to OS laboratories.</p>
+                </div>
+                <div class="page-actions">
+                    <span id="overviewUpdated" class="badge badge-neutral">Updating...</span>
+                    <span id="healthBadge" class="badge badge-success">System Healthy</span>
+                </div>
+            </div>
+
+            <div id="overviewError" class="alert-banner error" style="display:none;"></div>
+
+            <!-- 6 Top KPI Cards -->
+            <section class="kpi-grid-6">
+                <article class="kpi-card">
+                    <div class="kpi-top">
+                        <span class="kpi-label">CPU Utilization</span>
+                        <span id="cpuTrend" class="badge badge-neutral">--</span>
+                    </div>
+                    <div class="kpi-body">
+                        <div>
+                            <div id="kpiCpuVal" class="kpi-value">--%</div>
+                            <div id="kpiCpuSub" class="kpi-sub">-- cores</div>
+                        </div>
+                        <div class="ring-wrap">
+                            <svg viewBox="0 0 48 48">
+                                <circle class="ring-bg" cx="24" cy="24" r="19"/>
+                                <circle id="ringCpu" class="ring-fill" cx="24" cy="24" r="19" stroke-dasharray="119.38" stroke-dashoffset="119.38"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="kpi-footer"><span id="kpiCpuStatus">Checking</span><span id="kpiCpuTs">--</span></div>
+                </article>
+
+                <article class="kpi-card">
+                    <div class="kpi-top">
+                        <span class="kpi-label">Memory Utilization</span>
+                        <span id="memTrend" class="badge badge-neutral">--</span>
+                    </div>
+                    <div class="kpi-body">
+                        <div>
+                            <div id="kpiMemVal" class="kpi-value">--%</div>
+                            <div id="kpiMemSub" class="kpi-sub">-- / -- GB</div>
+                        </div>
+                        <div class="ring-wrap">
+                            <svg viewBox="0 0 48 48">
+                                <circle class="ring-bg" cx="24" cy="24" r="19"/>
+                                <circle id="ringMem" class="ring-fill" cx="24" cy="24" r="19" stroke-dasharray="119.38" stroke-dashoffset="119.38"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="kpi-footer"><span id="kpiMemStatus">Checking</span><span id="kpiMemTs">--</span></div>
+                </article>
+
+                <article class="kpi-card">
+                    <div class="kpi-top">
+                        <span class="kpi-label">Disk Utilization</span>
+                        <span id="diskTrend" class="badge badge-neutral">Root /</span>
+                    </div>
+                    <div class="kpi-body">
+                        <div>
+                            <div id="kpiDiskVal" class="kpi-value">--%</div>
+                            <div id="kpiDiskSub" class="kpi-sub">-- / -- GB</div>
+                        </div>
+                        <div class="ring-wrap">
+                            <svg viewBox="0 0 48 48">
+                                <circle class="ring-bg" cx="24" cy="24" r="19"/>
+                                <circle id="ringDisk" class="ring-fill" cx="24" cy="24" r="19" stroke-dasharray="119.38" stroke-dashoffset="119.38"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="kpi-footer"><span id="kpiDiskStatus">Checking</span><span id="kpiDiskTs">--</span></div>
+                </article>
+
+                <article class="kpi-card">
+                    <div class="kpi-top">
+                        <span class="kpi-label">Network Activity</span>
+                        <span class="badge badge-teal">KB/s</span>
+                    </div>
+                    <div class="kpi-body">
+                        <div>
+                            <div id="kpiNetVal" class="kpi-value">--</div>
+                            <div id="kpiNetSub" class="kpi-sub">↑ -- · ↓ --</div>
+                        </div>
+                        <div class="ring-wrap">
+                            <svg viewBox="0 0 48 48">
+                                <circle class="ring-bg" cx="24" cy="24" r="19"/>
+                                <circle id="ringNet" class="ring-fill" cx="24" cy="24" r="19" stroke-dasharray="119.38" stroke-dashoffset="90"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="kpi-footer"><span id="kpiNetStatus">Active</span><span id="kpiNetTs">--</span></div>
+                </article>
+
+                <article class="kpi-card">
+                    <div class="kpi-top">
+                        <span class="kpi-label">Running Processes</span>
+                        <span id="kpiProcRunBadge" class="badge badge-success">-- active</span>
+                    </div>
+                    <div class="kpi-body">
+                        <div>
+                            <div id="kpiProcVal" class="kpi-value">--</div>
+                            <div id="kpiProcSub" class="kpi-sub">-- sleeping</div>
+                        </div>
+                        <div class="ring-wrap">
+                            <svg viewBox="0 0 48 48">
+                                <circle class="ring-bg" cx="24" cy="24" r="19"/>
+                                <circle id="ringProc" class="ring-fill" cx="24" cy="24" r="19" stroke-dasharray="119.38" stroke-dashoffset="70"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="kpi-footer"><span>PIDs Tracked</span><span id="kpiProcTs">--</span></div>
+                </article>
+
+                <article class="kpi-card">
+                    <div class="kpi-top">
+                        <span class="kpi-label">System Uptime</span>
+                        <span class="badge badge-teal">Online</span>
+                    </div>
+                    <div class="kpi-body">
+                        <div>
+                            <div id="kpiUptimeVal" class="kpi-value" style="font-size:18px;">--</div>
+                            <div id="kpiHostSub" class="kpi-sub">--</div>
+                        </div>
+                        <div class="ring-wrap">
+                            <svg viewBox="0 0 48 48">
+                                <circle class="ring-bg" cx="24" cy="24" r="19"/>
+                                <circle class="ring-fill" cx="24" cy="24" r="19" stroke-dasharray="119.38" stroke-dashoffset="0"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="kpi-footer"><span id="kpiOsSub">Linux</span><span id="kpiUpTs">--</span></div>
+                </article>
+            </section>
+
+            <!-- 6 Dashboard Charts -->
+            <section class="grid-2">
+                <article class="card">
+                    <div class="card-header">
+                        <div>
+                            <h2 class="card-title">CPU Utilization Over Time</h2>
+                            <p class="card-subtitle">Live percentage sampled from kernel</p>
+                        </div>
+                        <span class="badge badge-teal">Live</span>
+                    </div>
+                    <div class="chart-box"><canvas id="cpuTimeChart"></canvas></div>
+                </article>
+                <article class="card">
+                    <div class="card-header">
+                        <div>
+                            <h2 class="card-title">RAM Utilization Over Time</h2>
+                            <p class="card-subtitle">Physical memory percentage history</p>
+                        </div>
+                        <span class="badge badge-teal">Live</span>
+                    </div>
+                    <div class="chart-box"><canvas id="ramTimeChart"></canvas></div>
+                </article>
+            </section>
+
+            <section class="grid-2">
+                <article class="card">
+                    <div class="card-header">
+                        <div>
+                            <h2 class="card-title">Network Upload / Download</h2>
+                            <p class="card-subtitle">Throughput in KB/s across active interfaces</p>
+                        </div>
+                    </div>
+                    <div class="chart-box"><canvas id="netTimeChart"></canvas></div>
+                </article>
+                <article class="card">
+                    <div class="card-header">
+                        <div>
+                            <h2 class="card-title">Disk Storage Allocation</h2>
+                            <p class="card-subtitle">Used vs Available storage on root filesystem</p>
+                        </div>
+                    </div>
+                    <div class="chart-box"><canvas id="diskDonutChart"></canvas></div>
+                </article>
+            </section>
+
+            <section class="grid-2">
+                <article class="card">
+                    <div class="card-header">
+                        <div>
+                            <h2 class="card-title">Top CPU-Consuming Processes</h2>
+                            <p class="card-subtitle">Current highest processor consumers</p>
+                        </div>
+                        <a href="/app/processes" style="font-size:12px;color:var(--teal);font-weight:600;">Manage →</a>
+                    </div>
+                    <div class="chart-box"><canvas id="topCpuChart"></canvas></div>
+                </article>
+                <article class="card">
+                    <div class="card-header">
+                        <div>
+                            <h2 class="card-title">Top Memory-Consuming Processes</h2>
+                            <p class="card-subtitle">Current highest RAM share (%)</p>
+                        </div>
+                        <a href="/app/processes" style="font-size:12px;color:var(--teal);font-weight:600;">Manage →</a>
+                    </div>
+                    <div class="chart-box"><canvas id="topMemChart"></canvas></div>
+                </article>
+            </section>
+
+            <!-- Health Summary, Alerts & Top Processes -->
+            <section class="grid-2-1">
+                <article class="card">
+                    <div class="card-header">
+                        <div>
+                            <h2 class="card-title">Top Running Processes</h2>
+                            <p class="card-subtitle">Live snapshot ordered by CPU utilization</p>
+                        </div>
+                        <a href="/app/processes" class="btn btn-secondary btn-sm">Open Process Manager</a>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr><th>PID</th><th>Process</th><th>User</th><th>CPU %</th><th>Mem %</th><th>Status</th></tr>
+                            </thead>
+                            <tbody id="overviewProcTable">
+                                <tr><td colspan="6" class="empty-state">Loading live processes...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-header">
+                        <div>
+                            <h2 class="card-title">System Health &amp; Recent Alerts</h2>
+                            <p class="card-subtitle">Configured thresholds &amp; Z-score anomalies</p>
+                        </div>
+                        <a href="/app/insights" style="font-size:12px;color:var(--teal);font-weight:600;">All Insights →</a>
+                    </div>
+                    <div id="healthSummaryBox" class="kv-list" style="margin-bottom:14px;"></div>
+                    <div id="overviewAlertsList"></div>
+                </article>
+            </section>
+
+            <!-- Quick Access to OS Laboratories -->
+            <section class="card">
+                <div class="card-header">
+                    <div>
+                        <h2 class="card-title">Quick Access to OS Laboratories &amp; Tools</h2>
+                        <p class="card-subtitle">Launch interactive operating systems simulators and system utilities</p>
+                    </div>
+                </div>
+                <div class="quick-links-grid">
+                    <a href="/app/scheduling" class="quick-link-card">
+                        <strong>CPU Scheduling Lab</strong>
+                        <span>FCFS, SJF, SRTF, Priority &amp; Round Robin with Gantt chart</span>
+                    </a>
+                    <a href="/app/memory" class="quick-link-card">
+                        <strong>Memory Management Lab</strong>
+                        <span>Paging translator, FIFO/LRU/Optimal &amp; Fit strategies</span>
+                    </a>
+                    <a href="/app/deadlock" class="quick-link-card">
+                        <strong>Deadlock Analyzer</strong>
+                        <span>Banker's safety, resource request &amp; Allocation Graph</span>
+                    </a>
+                    <a href="/app/filesystem" class="quick-link-card">
+                        <strong>File System Explorer</strong>
+                        <span>Sandboxed file &amp; directory operations with traversal guard</span>
+                    </a>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>

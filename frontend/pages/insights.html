@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelligent Insights | NEXUS OS 2.0</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+    <div id="appShell" class="app-shell">
+        <div id="appMainContent">
+            <div class="page-header">
+                <div>
+                    <h1>Intelligent System Insights</h1>
+                    <p>Transparent separation of deterministic threshold alerts and statistical Z-score anomaly detection.</p>
+                </div>
+                <div class="page-actions">
+                    <button id="inRefreshBtn" type="button" class="btn btn-primary btn-sm">Re-evaluate Now</button>
+                </div>
+            </div>
+
+            <div id="inError" class="alert-banner error" style="display:none;"></div>
+
+            <!-- Methodology Transparency -->
+            <section class="grid-2">
+                <article class="card">
+                    <div class="card-header"><div><h2 class="card-title">1. Deterministic Threshold Checks</h2><p class="card-subtitle">Rule-based limits configured in Settings</p></div><span class="badge badge-neutral">Rule-Based</span></div>
+                    <p id="inThreshMethod" style="font-size:13px;color:var(--text-secondary);margin-bottom:12px;"></p>
+                    <div id="inThresholdList"></div>
+                </article>
+                <article class="card">
+                    <div class="card-header"><div><h2 class="card-title">2. Statistical Anomaly Detection</h2><p class="card-subtitle">Moving average, standard deviation &amp; Z-score</p></div><span class="badge badge-teal">Statistical Z-Score</span></div>
+                    <p id="inStatMethod" style="font-size:13px;color:var(--text-secondary);margin-bottom:12px;"></p>
+                    <div id="inBaselineStats"></div>
+                </article>
+            </section>
+
+            <!-- Recorded Alerts History -->
+            <section class="card">
+                <div class="card-header">
+                    <div>
+                        <h2 class="card-title">Detected Insights &amp; Alert Log</h2>
+                        <p class="card-subtitle">Each alert specifies category (threshold vs anomaly), metric, explanation, and recommended action</p>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead><tr><th>Detected At</th><th>Severity</th><th>Method</th><th>Metric</th><th>Explanation</th><th>Recommended Action</th><th>Status</th></tr></thead>
+                        <tbody id="inAlertsBody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script src="/js/insights.js"></script>
+</body>
+</html>

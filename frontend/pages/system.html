@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Information | NEXUS OS 2.0</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+    <div id="appShell" class="app-shell">
+        <div id="appMainContent">
+            <div class="page-header">
+                <div>
+                    <h1>System Information</h1>
+                    <p>Hardware profile, Linux distribution, kernel version, storage mounts, and network interfaces.</p>
+                </div>
+                <div class="page-actions">
+                    <button id="sysRefreshBtn" type="button" class="btn btn-secondary btn-sm">Refresh</button>
+                </div>
+            </div>
+
+            <div id="sysError" class="alert-banner error" style="display:none;"></div>
+
+            <!-- System Overview Visualization Banner -->
+            <section class="card" style="margin-bottom:20px;">
+                <div class="kpi-grid-4" style="margin-bottom:0;">
+                    <div>
+                        <div class="kpi-label">Host &amp; Distribution</div>
+                        <div id="sysDistroHero" class="kpi-value" style="font-size:18px;margin-top:6px;">--</div>
+                        <div id="sysHostHero" class="kpi-sub">--</div>
+                    </div>
+                    <div>
+                        <div class="kpi-label">Kernel &amp; Architecture</div>
+                        <div id="sysKernelHero" class="kpi-value" style="font-size:18px;margin-top:6px;">--</div>
+                        <div id="sysArchHero" class="kpi-sub">--</div>
+                    </div>
+                    <div>
+                        <div class="kpi-label">Processor Topology</div>
+                        <div id="sysCoreHero" class="kpi-value" style="font-size:18px;margin-top:6px;">--</div>
+                        <div id="sysCpuHero" class="kpi-sub">--</div>
+                    </div>
+                    <div>
+                        <div class="kpi-label">Memory &amp; Uptime</div>
+                        <div id="sysRamHero" class="kpi-value" style="font-size:18px;margin-top:6px;">--</div>
+                        <div id="sysUptimeHero" class="kpi-sub">--</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="grid-2">
+                <article class="card">
+                    <div class="card-header"><div><h2 class="card-title">Operating System &amp; Kernel</h2></div></div>
+                    <div id="sysOsList" class="kv-list"></div>
+                </article>
+                <article class="card">
+                    <div class="card-header"><div><h2 class="card-title">Hardware &amp; Boot Telemetry</h2></div></div>
+                    <div id="sysHwList" class="kv-list"></div>
+                </article>
+            </section>
+
+            <section class="grid-2">
+                <article class="card">
+                    <div class="card-header"><div><h2 class="card-title">Storage Filesystems</h2></div></div>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead><tr><th>Mount</th><th>Device</th><th>Type</th><th>Total</th><th>Used</th><th>Free</th></tr></thead>
+                            <tbody id="sysDisksBody"></tbody>
+                        </table>
+                    </div>
+                </article>
+                <article class="card">
+                    <div class="card-header"><div><h2 class="card-title">Network Adapters</h2></div></div>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead><tr><th>Name</th><th>IPv4 Address</th><th>Status</th><th>Sent</th><th>Received</th></tr></thead>
+                            <tbody id="sysNicsBody"></tbody>
+                        </table>
+                    </div>
+                </article>
+            </section>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script src="/js/system.js"></script>
+</body>
+</html>

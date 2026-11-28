@@ -1,0 +1,4 @@
+{
+  "default_algorithm": "round_robin",
+  "quantum": 2
+}

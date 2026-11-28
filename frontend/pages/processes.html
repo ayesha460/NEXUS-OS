@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Process Manager | NEXUS OS 2.0</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+    <div id="appShell" class="app-shell">
+        <div id="appMainContent">
+            <div class="page-header">
+                <div>
+                    <h1>Linux Process Manager</h1>
+                    <p>Inspect live processes, resource consumption, and safely terminate permitted workloads.</p>
+                </div>
+                <div class="page-actions">
+                    <button id="procRefreshBtn" type="button" class="btn btn-primary btn-sm">Refresh List</button>
+                </div>
+            </div>
+
+            <div id="procError" class="alert-banner error" style="display:none;"></div>
+
+            <!-- Summary KPIs -->
+            <section class="kpi-grid-4">
+                <article class="card">
+                    <div class="kpi-label">Total Processes</div>
+                    <div id="procTotalCount" class="kpi-value" style="margin-top:6px;">--</div>
+                </article>
+                <article class="card">
+                    <div class="kpi-label">Running</div>
+                    <div id="procRunningCount" class="kpi-value" style="margin-top:6px;color:var(--success);">--</div>
+                </article>
+                <article class="card">
+                    <div class="kpi-label">Sleeping / Idle</div>
+                    <div id="procSleepingCount" class="kpi-value" style="margin-top:6px;">--</div>
+                </article>
+                <article class="card">
+                    <div class="kpi-label">Zombie / Stopped</div>
+                    <div id="procOtherCount" class="kpi-value" style="margin-top:6px;color:var(--coral);">--</div>
+                </article>
+            </section>
+
+            <!-- Top 5 CPU & Memory -->
+            <section class="grid-2">
+                <article class="card">
+                    <div class="card-header"><div><h2 class="card-title">Top 5 CPU-Consuming Processes</h2></div></div>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead><tr><th>PID</th><th>Name</th><th>User</th><th>CPU %</th></tr></thead>
+                            <tbody id="top5CpuBody"></tbody>
+                        </table>
+                    </div>
+                </article>
+                <article class="card">
+                    <div class="card-header"><div><h2 class="card-title">Top 5 Memory-Consuming Processes</h2></div></div>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead><tr><th>PID</th><th>Name</th><th>User</th><th>Mem %</th></tr></thead>
+                            <tbody id="top5MemBody"></tbody>
+                        </table>
+                    </div>
+                </article>
+            </section>
+
+            <!-- Process Table -->
+            <section class="card">
+                <div class="toolbar">
+                    <div class="toolbar-group">
+                        <input id="procSearch" class="form-control" style="width:240px;" type="search" placeholder="Search PID, name, or user...">
+                        <select id="procStatusFilter" class="form-select" style="width:160px;">
+                            <option value="all">All Statuses</option>
+                            <option value="running">Running</option>
+                            <option value="sleeping">Sleeping</option>
+                            <option value="idle">Idle</option>
+                            <option value="stopped">Stopped</option>
+                            <option value="zombie">Zombie</option>
+                        </select>
+                    </div>
+                    <div class="toolbar-group">
+                        <span id="procShownLabel" class="badge badge-neutral">0 shown</span>
+                    </div>
+                </div>
+
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th class="sortable" data-sort="pid">PID ↕</th>
+                                <th class="sortable" data-sort="name">Process Name ↕</th>
+                                <th class="sortable" data-sort="username">Username ↕</th>
+                                <th class="sortable" data-sort="cpu">CPU % ↕</th>
+                                <th class="sortable" data-sort="memory">Memory % ↕</th>
+                                <th class="sortable" data-sort="status">Status ↕</th>
+                                <th class="sortable" data-sort="start_time">Start Time ↕</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="procTableBody">
+                            <tr><td colspan="8" class="empty-state">Loading processes...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Process Detail Modal -->
+    <div id="procDetailModal" class="modal-backdrop">
+        <div class="modal-box">
+            <div class="modal-head">
+                <h3 id="procModalTitle">Process Details</h3>
+                <button class="modal-close" type="button" onclick="closeProcModal()">&times;</button>
+            </div>
+            <div id="procModalBody"></div>
+        </div>
+    </div>
+
+    <!-- Terminate Confirmation Modal -->
+    <div id="procKillModal" class="modal-backdrop">
+        <div class="modal-box">
+            <div class="modal-head">
+                <h3 style="color:var(--danger);">Confirm Process Termination</h3>
+                <button class="modal-close" type="button" onclick="closeKillModal()">&times;</button>
+            </div>
+            <p id="killPromptText" style="font-size:13.5px;margin-bottom:14px;"></p>
+            <div class="alert-banner warning" style="font-size:12.5px;">
+                Protected kernel threads, PID 1, and processes owned by other system users cannot be terminated.
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px;">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="closeKillModal()">Cancel</button>
+                <button id="confirmKillBtn" type="button" class="btn btn-danger btn-sm">Terminate (SIGTERM)</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script src="/js/processes.js"></script>
+</body>
+</html>

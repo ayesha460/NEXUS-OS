@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | NEXUS OS 2.0</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+    <div id="appShell" class="app-shell">
+        <div id="appMainContent">
+            <div class="page-header">
+                <div>
+                    <h1>Settings &amp; Preferences</h1>
+                    <p>Manage user profile, security credentials, theme preference, refresh rate, alert thresholds, and retention policy.</p>
+                </div>
+            </div>
+
+            <div id="setError" class="alert-banner error" style="display:none;"></div>
+
+            <section class="grid-2">
+                <!-- Monitoring & Platform Settings -->
+                <article class="card">
+                    <div class="card-header"><div><h2 class="card-title">Platform &amp; Alert Preferences</h2></div></div>
+                    <form id="settingsForm">
+                        <div class="form-group">
+                            <label class="form-label" for="setTheme">Theme Preference</label>
+                            <select id="setTheme" class="form-select">
+                                <option value="clean-light">Clean Light (Default)</option>
+                                <option value="warm-paper">Warm Paper</option>
+                                <option value="soft-slate">Soft Slate</option>
+                            </select>
+                        </div>
+                        <div class="grid-2" style="margin-bottom:0;">
+                            <div class="form-group">
+                                <label class="form-label" for="setRefresh">Dashboard Refresh (sec)</label>
+                                <input id="setRefresh" class="form-control" type="number" min="2" max="60" value="2">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="setRetention">History Retention (days)</label>
+                                <input id="setRetention" class="form-control" type="number" min="1" max="365" value="7">
+                            </div>
+                        </div>
+                        <div class="grid-3" style="margin-bottom:0;">
+                            <div class="form-group">
+                                <label class="form-label" for="setCpuT">CPU Alert %</label>
+                                <input id="setCpuT" class="form-control" type="number" min="10" max="100" value="85">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="setMemT">Memory Alert %</label>
+                                <input id="setMemT" class="form-control" type="number" min="10" max="100" value="85">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="setDiskT">Disk Alert %</label>
+                                <input id="setDiskT" class="form-control" type="number" min="10" max="100" value="90">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="setTimeout">Session Expiration Timeout (minutes)</label>
+                            <input id="setTimeout" class="form-control" type="number" min="5" max="1440" value="60">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-sm">Save Platform Settings</button>
+                    </form>
+                </article>
+
+                <!-- Profile & Security -->
+                <article class="card">
+                    <div class="card-header"><div><h2 class="card-title">User Profile &amp; Password</h2></div></div>
+                    <form id="profileForm" style="margin-bottom:22px;">
+                        <div class="form-group">
+                            <label class="form-label" for="profUsername">Username</label>
+                            <input id="profUsername" class="form-control" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="profFullName">Full Name</label>
+                            <input id="profFullName" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="profEmail">Email Address</label>
+                            <input id="profEmail" class="form-control" type="email" required>
+                        </div>
+                        <button type="submit" class="btn btn-secondary btn-sm">Update Profile</button>
+                    </form>
+
+                    <form id="passwordForm" style="border-top:1px solid var(--border);padding-top:16px;">
+                        <div class="form-group">
+                            <label class="form-label" for="pwCurrent">Current Password</label>
+                            <input id="pwCurrent" class="form-control" type="password" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="pwNew">New Password</label>
+                            <input id="pwNew" class="form-control" type="password" placeholder="Min 8 chars with letter &amp; number" required>
+                        </div>
+                        <button type="submit" class="btn btn-coral btn-sm">Change Password</button>
+                    </form>
+                </article>
+            </section>
+
+            <!-- App Info & Recent Audit Logs -->
+            <section class="grid-2">
+                <article class="card">
+                    <div class="card-header"><div><h2 class="card-title">Application Information</h2></div></div>
+                    <div id="appInfoList" class="kv-list"></div>
+                </article>
+                <article class="card">
+                    <div class="card-header"><div><h2 class="card-title">Recent Security &amp; Audit Logs</h2></div></div>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead><tr><th>Time</th><th>User</th><th>Action</th><th>Target</th><th>Status</th></tr></thead>
+                            <tbody id="auditLogsBody"></tbody>
+                        </table>
+                    </div>
+                </article>
+            </section>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script src="/js/settings.js"></script>
+</body>
+</html>

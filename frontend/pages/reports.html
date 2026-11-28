@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports &amp; Exports | NEXUS OS 2.0</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div id="appShell" class="app-shell">
+        <div id="appMainContent">
+            <div class="page-header no-print">
+                <div>
+                    <h1>Reports &amp; Exports</h1>
+                    <p>Generate printable diagnostic reports and CSV exports across system health, processes, and OS laboratories.</p>
+                </div>
+                <div class="page-actions">
+                    <button id="repCsvBtn" type="button" class="btn btn-secondary btn-sm">Download CSV</button>
+                    <button id="repPrintBtn" type="button" class="btn btn-primary btn-sm">Print / Save PDF</button>
+                </div>
+            </div>
+
+            <section class="card no-print" style="margin-bottom:18px;">
+                <div class="toolbar" style="margin-bottom:0;">
+                    <div class="toolbar-group">
+                        <label class="form-label" style="margin:0;">Report Type:</label>
+                        <select id="repTypeSelect" class="form-select" style="width:280px;">
+                            <option value="health">1. System Health Report</option>
+                            <option value="resources">2. Resource Utilization Report</option>
+                            <option value="processes">3. Process Summary Report</option>
+                            <option value="scheduling">4. CPU Scheduling Comparison Report</option>
+                            <option value="memory">5. Memory Algorithm Comparison Report</option>
+                            <option value="deadlock">6. Deadlock Analysis Report</option>
+                            <option value="history">7. Performance History Report</option>
+                        </select>
+                        <button id="repGenerateBtn" type="button" class="btn btn-primary btn-sm">Generate Report</button>
+                    </div>
+                </div>
+            </section>
+
+            <div id="repError" class="alert-banner error" style="display:none;"></div>
+
+            <!-- Printable Report Canvas -->
+            <article id="printableReportCard" class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--teal);padding-bottom:14px;margin-bottom:18px;flex-wrap:wrap;gap:12px;">
+                    <div class="brand-lockup">
+                        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="2" y="2" width="36" height="36" rx="10" fill="#0F8B83" fill-opacity="0.10" stroke="#0F8B83" stroke-width="1.6"/>
+                            <path d="M12 28V12L28 28V12" stroke="#202D36" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="12" cy="12" r="2.7" fill="#0F8B83"/>
+                            <circle cx="28" cy="28" r="2.7" fill="#0F8B83"/>
+                        </svg>
+                        <div class="brand-text">
+                            <span class="brand-title">NEXUS OS 2.0</span>
+                            <span class="brand-sub">Diagnostic &amp; Laboratory Report</span>
+                        </div>
+                    </div>
+                    <div style="text-align:right;font-size:12px;color:var(--text-secondary);">
+                        <div id="repHeaderTitle" style="font-size:15px;font-weight:700;color:var(--text);">System Health Report</div>
+                        <div id="repHeaderTime">Generated: --</div>
+                    </div>
+                </div>
+
+                <div id="repBody">
+                    <div class="empty-state">Select a report type and click Generate Report.</div>
+                </div>
+                <div id="repChartWrap" style="display:none;margin-top:18px;">
+                    <div class="chart-box"><canvas id="repVisualChart"></canvas></div>
+                </div>
+            </article>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script src="/js/reports.js"></script>
+</body>
+</html>

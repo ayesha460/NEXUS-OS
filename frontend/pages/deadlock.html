@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deadlock Analyzer | NEXUS OS 2.0</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+    <div id="appShell" class="app-shell">
+        <div id="appMainContent">
+            <div class="page-header">
+                <div>
+                    <h1>Deadlock Analyzer (Banker's Algorithm)</h1>
+                    <p>Evaluate system safety, calculate the Need matrix, validate resource requests, and inspect the Resource Allocation Graph.</p>
+                </div>
+                <div class="page-actions">
+                    <button id="dlLoadSafeBtn" type="button" class="btn btn-secondary btn-sm">Load Safe Preset</button>
+                    <button id="dlLoadUnsafeBtn" type="button" class="btn btn-secondary btn-sm">Load Unsafe Preset</button>
+                    <button id="dlSafetyBtn" type="button" class="btn btn-primary btn-sm">Run Safety Check</button>
+                </div>
+            </div>
+
+            <div id="dlError" class="alert-banner error" style="display:none;"></div>
+
+            <!-- Matrix Dimensions & Available -->
+            <section class="card" style="margin-bottom:18px;">
+                <div class="toolbar">
+                    <div class="toolbar-group">
+                        <label class="form-label" style="margin:0;">Processes (n):</label>
+                        <input id="dlNumProc" class="form-control" style="width:76px;" type="number" min="2" max="8" value="5">
+                        <label class="form-label" style="margin:0;">Resources (m):</label>
+                        <input id="dlNumRes" class="form-control" style="width:76px;" type="number" min="1" max="6" value="3">
+                        <button id="dlResizeBtn" type="button" class="btn btn-secondary btn-sm">Apply Size</button>
+                    </div>
+                    <div class="toolbar-group">
+                        <span class="form-label" style="margin:0;">Available Vector:</span>
+                        <div id="dlAvailInputs" style="display:flex;gap:6px;"></div>
+                    </div>
+                </div>
+
+                <div class="grid-3" style="margin-bottom:0;">
+                    <div>
+                        <h3 style="font-size:13.5px;margin-bottom:8px;">Allocation Matrix</h3>
+                        <div class="table-wrap"><table class="data-table" id="dlAllocTable"></table></div>
+                    </div>
+                    <div>
+                        <h3 style="font-size:13.5px;margin-bottom:8px;">Maximum Demand Matrix</h3>
+                        <div class="table-wrap"><table class="data-table" id="dlMaxTable"></table></div>
+                    </div>
+                    <div>
+                        <h3 style="font-size:13.5px;margin-bottom:8px;">Calculated Need Matrix (Max - Alloc)</h3>
+                        <div class="table-wrap"><table class="data-table" id="dlNeedTable"></table></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Safety Status & Resource Request -->
+            <section class="grid-2">
+                <article class="card">
+                    <div class="card-header">
+                        <div>
+                            <h2 class="card-title">Safety Algorithm Trace</h2>
+                            <p class="card-subtitle">An unsafe state does not confirm deadlock, but means deadlock cannot be avoided if worst-case requests occur.</p>
+                        </div>
+                        <span id="dlStateBadge" class="badge badge-neutral">Pending</span>
+                    </div>
+                    <div id="dlSafetySummary" class="alert-banner info">Run Safety Check to evaluate the current state.</div>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead><tr><th>Step</th><th>Process</th><th>Work Before</th><th>Need</th><th>Work After</th></tr></thead>
+                            <tbody id="dlStepsBody"></tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-header">
+                        <div>
+                            <h2 class="card-title">Resource Request Simulator</h2>
+                            <p class="card-subtitle">Verify Request ≤ Need and Request ≤ Available before tentative allocation</p>
+                        </div>
+                    </div>
+                    <div class="toolbar-group" style="margin-bottom:12px;">
+                        <label class="form-label" style="margin:0;">Process:</label>
+                        <select id="dlReqProc" class="form-select" style="width:100px;"></select>
+                        <div id="dlReqInputs" style="display:flex;gap:6px;"></div>
+                        <button id="dlRequestBtn" type="button" class="btn btn-coral btn-sm">Simulate Request</button>
+                    </div>
+                    <div id="dlRequestResult" class="alert-banner info" style="display:none;"></div>
+
+                    <h3 style="font-size:14px;margin:14px 0 8px;">Resource Allocation Graph (RAG)</h3>
+                    <div id="dlRagWrap" class="rag-svg-wrap"></div>
+                </article>
+            </section>
+
+            <!-- Educational Foundations -->
+            <section class="card">
+                <div class="card-header"><div><h2 class="card-title">Deadlock Foundations &amp; Strategies</h2></div></div>
+                <div class="grid-2" style="margin-bottom:0;">
+                    <div>
+                        <h3 style="font-size:14px;margin-bottom:8px;">Four Coffman Necessary Conditions</h3>
+                        <div class="kv-list">
+                            <div class="kv-row"><span>1. Mutual Exclusion</span><strong>At least one resource is held in non-shareable mode.</strong></div>
+                            <div class="kv-row"><span>2. Hold and Wait</span><strong>A process holds ≥1 resource while waiting for others.</strong></div>
+                            <div class="kv-row"><span>3. No Preemption</span><strong>Resources cannot be forcibly reclaimed; released voluntarily.</strong></div>
+                            <div class="kv-row"><span>4. Circular Wait</span><strong>Closed chain P₀ → P₁ → ... → Pₙ → P₀ waiting for each other.</strong></div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 style="font-size:14px;margin-bottom:8px;">Prevention vs Avoidance vs Detection</h3>
+                        <div class="kv-list">
+                            <div class="kv-row"><span>Deadlock Prevention</span><strong>Structurally negates ≥1 Coffman condition (e.g., resource ordering).</strong></div>
+                            <div class="kv-row"><span>Deadlock Avoidance</span><strong>Dynamically inspects resource state (Banker's Algorithm) to stay SAFE.</strong></div>
+                            <div class="kv-row"><span>Deadlock Detection</span><strong>Periodically runs Wait-For / Safety graph checks and recovers if deadlocked.</strong></div>
+                            <div class="kv-row"><span>Unsafe vs Deadlock</span><strong>Unsafe = potential risk; Deadlock = actual blocked circular wait.</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script src="/js/deadlock.js"></script>
+</body>
+</html>

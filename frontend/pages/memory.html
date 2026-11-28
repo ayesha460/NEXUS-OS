@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Management Lab | NEXUS OS 2.0</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div id="appShell" class="app-shell">
+        <div id="appMainContent">
+            <div class="page-header">
+                <div>
+                    <h1>Memory Management Laboratory</h1>
+                    <p>Explore paging address translation, FIFO/LRU/Optimal page replacement, and First/Best/Worst Fit allocation.</p>
+                </div>
+            </div>
+
+            <div class="tabs" role="tablist">
+                <button class="tab-btn active" data-tab="pagingTab" type="button">A. Paging &amp; Address Translation</button>
+                <button class="tab-btn" data-tab="replacementTab" type="button">B. Page Replacement (FIFO / LRU / Optimal)</button>
+                <button class="tab-btn" data-tab="allocationTab" type="button">C. Contiguous Allocation (Fit Strategies)</button>
+            </div>
+
+            <!-- TAB A: Paging -->
+            <section id="pagingTab" class="tab-panel active">
+                <div class="grid-2">
+                    <article class="card">
+                        <div class="card-header"><div><h2 class="card-title">Logical to Physical Address Translator</h2></div></div>
+                        <div id="pagingError" class="alert-banner error" style="display:none;"></div>
+                        <div class="form-group">
+                            <label class="form-label" for="pgLogicalAddr">Logical Address (Decimal or 0x Hex)</label>
+                            <input id="pgLogicalAddr" class="form-control mono" value="2560">
+                        </div>
+                        <div class="grid-2" style="margin-bottom:0;">
+                            <div class="form-group">
+                                <label class="form-label" for="pgSize">Page Size (Bytes)</label>
+                                <select id="pgSize" class="form-select">
+                                    <option value="512">512 Bytes</option>
+                                    <option value="1024" selected>1024 Bytes (1 KB)</option>
+                                    <option value="2048">2048 Bytes (2 KB)</option>
+                                    <option value="4096">4096 Bytes (4 KB)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="pgFrames">Physical Frames</label>
+                                <input id="pgFrames" class="form-control" type="number" min="2" max="32" value="8">
+                            </div>
+                        </div>
+                        <button id="pgRunBtn" type="button" class="btn btn-primary">Translate Address</button>
+
+                        <div id="pagingResultBox" style="margin-top:18px;"></div>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-header"><div><h2 class="card-title">Page Table Visualization</h2><p class="card-subtitle">Active page highlighted in teal</p></div></div>
+                        <div class="table-wrap">
+                            <table class="data-table">
+                                <thead><tr><th>Page #</th><th>Frame #</th><th>Valid Bit</th><th>Mapping State</th></tr></thead>
+                                <tbody id="pageTableBody"></tbody>
+                            </table>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- TAB B: Page Replacement -->
+            <section id="replacementTab" class="tab-panel">
+                <article class="card" style="margin-bottom:18px;">
+                    <div class="card-header">
+                        <div>
+                            <h2 class="card-title">Page Replacement Simulator</h2>
+                            <p class="card-subtitle">Compare FIFO, LRU, and Optimal with step-by-step frame animation</p>
+                        </div>
+                    </div>
+                    <div id="repError" class="alert-banner error" style="display:none;"></div>
+                    <div class="grid-3" style="margin-bottom:8px;">
+                        <div class="form-group">
+                            <label class="form-label" for="repRefString">Page Reference String (space or comma separated)</label>
+                            <input id="repRefString" class="form-control mono" value="7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="repFrames">Number of Frames</label>
+                            <input id="repFrames" class="form-control" type="number" min="1" max="12" value="3">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="repAlgo">Primary Algorithm</label>
+                            <select id="repAlgo" class="form-select">
+                                <option value="fifo">FIFO (First In First Out)</option>
+                                <option value="lru" selected>LRU (Least Recently Used)</option>
+                                <option value="optimal">Optimal (Belady's)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="toolbar-group">
+                        <button id="repRunBtn" type="button" class="btn btn-primary btn-sm">Run &amp; Compare</button>
+                        <button id="repPlayBtn" type="button" class="btn btn-secondary btn-sm">▶ Animate Steps</button>
+                        <button id="repStepBtn" type="button" class="btn btn-secondary btn-sm">Next Step</button>
+                        <span id="repStepCounter" class="badge badge-neutral">Step 0 / 0</span>
+                    </div>
+                </article>
+
+                <section id="repMetricsRow" class="kpi-grid-4"></section>
+
+                <article class="card" style="margin-bottom:18px;">
+                    <div class="card-header"><div><h2 class="card-title">Frame-by-Frame Replacement Sequence</h2></div></div>
+                    <div id="repTimeline" class="frame-timeline"></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-header"><div><h2 class="card-title">FIFO vs LRU vs Optimal Comparison</h2></div></div>
+                    <div class="grid-2" style="margin-bottom:0;">
+                        <div class="chart-box"><canvas id="repCompareChart"></canvas></div>
+                        <div class="table-wrap">
+                            <table class="data-table">
+                                <thead><tr><th>Algorithm</th><th>Page Faults</th><th>Page Hits</th><th>Hit Ratio</th><th>Fault Ratio</th></tr></thead>
+                                <tbody id="repCompareBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </article>
+            </section>
+
+            <!-- TAB C: Memory Allocation -->
+            <section id="allocationTab" class="tab-panel">
+                <article class="card" style="margin-bottom:18px;">
+                    <div class="card-header"><div><h2 class="card-title">Contiguous Memory Allocation Simulator</h2></div></div>
+                    <div id="allocError" class="alert-banner error" style="display:none;"></div>
+                    <div class="grid-3" style="margin-bottom:8px;">
+                        <div class="form-group">
+                            <label class="form-label" for="allocBlocks">Memory Block Sizes (KB)</label>
+                            <input id="allocBlocks" class="form-control mono" value="100, 500, 200, 300, 600">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="allocProcesses">Process Sizes (KB)</label>
+                            <input id="allocProcesses" class="form-control mono" value="212, 417, 112, 426">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="allocStrategy">Primary Strategy</label>
+                            <select id="allocStrategy" class="form-select">
+                                <option value="first_fit" selected>First Fit</option>
+                                <option value="best_fit">Best Fit</option>
+                                <option value="worst_fit">Worst Fit</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button id="allocRunBtn" type="button" class="btn btn-primary btn-sm">Run Allocation &amp; Compare</button>
+                </article>
+
+                <div id="allocFragBanner" class="alert-banner info"></div>
+
+                <section class="grid-2">
+                    <article class="card">
+                        <div class="card-header"><div><h2 class="card-title">Allocation Results</h2></div></div>
+                        <div class="table-wrap">
+                            <table class="data-table">
+                                <thead><tr><th>Process</th><th>Size</th><th>Allocated Block</th><th>Block Size</th><th>Internal Frag</th></tr></thead>
+                                <tbody id="allocResultBody"></tbody>
+                            </table>
+                        </div>
+                    </article>
+                    <article class="card">
+                        <div class="card-header"><div><h2 class="card-title">Strategy Comparison (Utilization &amp; Fragmentation)</h2></div></div>
+                        <div class="chart-box"><canvas id="allocCompareChart"></canvas></div>
+                    </article>
+                </section>
+            </section>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script src="/js/memory.js"></script>
+</body>
+</html>
