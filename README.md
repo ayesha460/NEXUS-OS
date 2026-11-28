@@ -289,7 +289,7 @@ https://github.com/ayesha460/NEXUS-OS
 ![Dashboard](docs/screenshots/01-dashboard.png)
 
 ### 2. Dashboard Monitoring
-![Dashboard Monitoring](docs/screenshots/02-dashboard-monitoring.png)
+![Dashboard Monitoring](docs/screenshots/02-monitoring.png)
 
 ### 3. Process Management
 ![Process Management](docs/screenshots/03-process.png)
@@ -298,7 +298,7 @@ https://github.com/ayesha460/NEXUS-OS
 ![CPU Scheduling](docs/screenshots/04-scheduling.png)
 
 ### 5. CPU Scheduling – Second View
-![CPU Scheduling Second View](docs/screenshots/05-scheduling-2.png)
+![CPU Scheduling Second View](docs/screenshots/05-scheduling2.png)
 
 ### 6. Memory Management
 ![Memory Management](docs/screenshots/06-memory.png)
@@ -307,7 +307,7 @@ https://github.com/ayesha460/NEXUS-OS
 ![Deadlock Management](docs/screenshots/07-deadlock.png)
 
 ### 8. Deadlock Management – Second View
-![Deadlock Second View](docs/screenshots/08-deadlock-2.png)
+![Deadlock Second View](docs/screenshots/08-deadlock2.png)
 
 ### 9. File System Explorer
 ![File System Explorer](docs/screenshots/09-filesystem.png)
@@ -319,7 +319,7 @@ https://github.com/ayesha460/NEXUS-OS
 ![AI Insights](docs/screenshots/11-insights.png)
 
 ### 12. System Information
-![System Information](docs/screenshots/12-system-info.png)
+![System Information](docs/screenshots/12-systeminfo.png)
 
 ### 13. Reports
 ![Reports](docs/screenshots/13-reports.png)
